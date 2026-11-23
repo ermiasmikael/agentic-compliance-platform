@@ -310,11 +310,14 @@ footer.colophon{border-top:1px solid var(--line); padding:44px 0 70px;}
     <p class="lede prose">
       PROVA screens counterparties — organizations, individuals, vessels, aircraft — against
       global sanctions and PEP lists, then carries whatever it finds through investigation,
-      decision, and audit. The six exhibits below take the platform apart at six different
+      decision, and audit. The thirteen exhibits below (A–M) take the platform apart at different
       seams: the physical machines it runs on, the domain layers that organize its logic, the
       pattern enforced inside every one of its <strong>29 microservices</strong>, the event
-      backbone that connects them, the exact path one screening request takes from browser to
-      verdict, and the safeguard that keeps an AI agent from ever acting on its own.
+      backbone and the synchronous REST calls that connect them, the exact path one screening
+      request takes from browser to verdict, and the safeguard that keeps an AI agent from ever
+      acting on its own — then how that design holds up in practice: measured performance,
+      watchlist data lineage, the technology trade-offs, the rule for choosing REST versus an
+      event, and the map to AWS.
     </p>
 
     <div class="stats">
@@ -663,7 +666,7 @@ footer.colophon{border-top:1px solid var(--line); padding:44px 0 70px;}
         <span class="exhibit-tag">D</span>
         <div>
           <h2>Microservices &amp; Event Backbone</h2>
-          <p class="claim">Twenty-nine services in three planes, none of them calling each other directly — every cross-service fact travels as a Kafka event.</p>
+          <p class="claim">Twenty-nine services in three planes. Facts that other services react to later travel as Kafka events; when a caller needs an answer before it can respond, it uses a synchronous REST call (Exhibit I).</p>
         </div>
       </div>
 
@@ -785,10 +788,13 @@ footer.colophon{border-top:1px solid var(--line); padding:44px 0 70px;}
           </div>
           <figcaption>
             <b>Exhibit D.</b> Planes are a deployment grouping (ADR-0031), not a trust boundary —
-            every service still owns its own Postgres schema and reaches every other service only
-            through the backbone or, for the AI tier, through a bearer-propagated HTTP call to
-            <span class="inline-mono">admin-console</span>. No consumer ever calls another service's
-            REST API from inside a Kafka handler; it publishes another event instead.
+            every service still owns its own Postgres schema, and no service reads another's database.
+            This diagram shows the asynchronous half: events published to the backbone. The
+            synchronous half — the 39 REST calls made when a caller needs an immediate answer — is
+            Exhibit I, and the AI tier reaches the platform through a bearer-propagated HTTP call to
+            <span class="inline-mono">admin-console</span>. The hard rule is that no consumer ever
+            calls another service's REST API from inside a Kafka handler; it publishes another event
+            instead (Exhibit L).
           </figcaption>
         </figure>
       </div>
@@ -908,7 +914,7 @@ footer.colophon{border-top:1px solid var(--line); padding:44px 0 70px;}
         <span class="exhibit-tag">F</span>
         <div>
           <h2>Agent Tool Calling &amp; Human-in-the-Loop Safety</h2>
-          <p class="claim">Agents call platform tools over MCP, ground every answer, and can propose a case assignment — but cannot make one. A different human always has to say yes, and every guarantee is enforced in code, not in the prompt.</p>
+          <p class="claim">Agents call platform tools over MCP, answer only from retrieved, cited sources, and can propose a case assignment — but cannot make one. A different human always has to say yes, and every guarantee is enforced in code, not in the prompt.</p>
         </div>
       </div>
 
@@ -1068,8 +1074,18 @@ any rejection                        → the copilot returns an abstention,
                                        with abstained=true and its citations</pre>
         <p class="annotation">
           This caught a real failure in testing: the 7B model invented plausible-looking source ids.
-          The same pattern generalizes the export drafter's rule — reject any number not in the
-          package — from "reject ungrounded figures" to "reject unsupported claims."
+          The same pattern carries over the export drafter's rule — reject any number not in the
+          package — from figures to citations.
+        </p>
+        <p class="annotation">
+          <b>What this check does not do:</b> it confirms that every cited id belongs to a source
+          that was actually retrieved. It does <em>not</em> check that each sentence agrees with the
+          content of the source it cites — a model can still cite a real, retrieved source and
+          misstate what it says. That residual risk is why the copilot's output is analyst
+          <em>input</em>, not a decision: answers come with their citations so a human can
+          check the source, and nothing the copilot says changes a screening or case outcome.
+          Checking each claim against its source (for example an NLI or LLM-judge pass) is a
+          possible later layer, not something built today.
         </p>
       </div>
     </section>

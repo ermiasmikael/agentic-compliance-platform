@@ -19,7 +19,13 @@ the copilot from *ask the model* into *find the passage, summarize it, and show 
 where it came from*. That shape — retrieve, then answer only from what was
 retrieved, with citations — is the defensible posture the domain requires, and it
 extends the drafter's existing guard: "reject ungrounded numbers" becomes "reject
-unsupported claims."
+citations to anything that wasn't retrieved."
+
+What the citation check does *not* do is verify that each sentence agrees with the
+source it cites: a model can cite a real, retrieved passage and still misstate it.
+That residual risk is why the copilot's answer is analyst input, not a decision —
+it ships with its citations so a human can check the source, and it never changes
+a screening or case outcome.
 
 ## Architecture
 
@@ -81,9 +87,10 @@ surface the agent tier adds, and it maps cleanly onto the
 <figcaption>Tenant scope comes from the bearer and is applied at retrieval; a missing filter returns nothing rather than another tenant’s chunks — the isolation fails closed.</figcaption>
 </figure>
 
-A faithfulness/citation eval — does every claim trace to a retrieved chunk? — gates
-changes, and doubles as the adversarial surface for an injection/poisoning
-red-team.
+A faithfulness eval — does every claim trace to a retrieved chunk? — is the planned
+next layer (ADR-0038): it would gate changes and double as the adversarial surface
+for an injection/poisoning red-team. It isn't built yet; today the enforced check is
+citation membership.
 
 ## Lowest-risk corpus first
 
