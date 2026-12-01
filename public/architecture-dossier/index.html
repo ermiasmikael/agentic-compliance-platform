@@ -325,7 +325,7 @@ footer.colophon{border-top:1px solid var(--line); padding:44px 0 70px;}
       <div class="stat"><div class="n">5</div><div class="l">PYTHON AGENTIC SERVICES</div></div>
       <div class="stat"><div class="n">7</div><div class="l">PROXMOX VMs</div></div>
       <div class="stat"><div class="n">23</div><div class="l">KAFKA TOPICS</div></div>
-      <div class="stat"><div class="n">73</div><div class="l">EVENT SCHEMAS</div></div>
+      <div class="stat"><div class="n">82</div><div class="l">EVENT SCHEMAS</div></div>
       <div class="stat"><div class="n">31</div><div class="l">ADRs RECORDED</div></div>
       <div class="stat"><div class="n">140</div><div class="l">.JAVA FILES IN THE REFERENCE SERVICE</div></div>
     </div>
@@ -436,7 +436,7 @@ footer.colophon{border-top:1px solid var(--line); padding:44px 0 70px;}
               <line x1="306" y1="356" x2="494" y2="356" class="rule"/>
               <text x="306" y="372" class="t-label" font-size="10.5">redpanda</text>
               <text x="306" y="387" class="t-label" font-size="10.5">(Kafka-API compatible)</text>
-              <text x="306" y="404" class="t-soft" font-size="9">23 topics, 73 event schemas</text>
+              <text x="306" y="404" class="t-soft" font-size="9">23 topics, 82 event schemas</text>
 
               <rect x="550" y="300" width="220" height="120" class="box"/>
               <text x="566" y="328" class="t-title" font-size="16">objstore</text>
@@ -759,7 +759,7 @@ footer.colophon{border-top:1px solid var(--line); padding:44px 0 70px;}
               <!-- backbone -->
               <rect x="30" y="440" width="1020" height="90" class="box-amber"/>
               <text x="540" y="466" text-anchor="middle" class="t-title" font-size="17">REDPANDA EVENT BACKBONE</text>
-              <text x="540" y="482" text-anchor="middle" class="t-soft" font-size="10">Kafka-compatible API · 23 topics · 73 event schemas across 20 domains</text>
+              <text x="540" y="482" text-anchor="middle" class="t-soft" font-size="10">Kafka-compatible API · 23 topics · 82 event schemas across 20 domains</text>
               <g font-size="9.3" class="t-label">
                 <rect x="46" y="494" width="150" height="22" class="chip"/><text x="53" y="509">dps.screening.events</text>
                 <rect x="206" y="494" width="140" height="22" class="chip"/><text x="213" y="509">dps.case.events</text>
@@ -1879,7 +1879,7 @@ any rejection                        → the copilot returns an abstention,
       <div class="diagram-wrap" style="margin-top:44px;">
         <figure>
           <div class="diagram-scroll">
-            <svg viewBox="0 0 900 230" role="img" aria-label="Two bars comparing the platform's synchronous and asynchronous surface area. The synchronous surface is 39 REST edges, split into 16 BFF read-aggregation calls and 23 request-gating calls. The asynchronous surface is 23 Kafka topics and 73 event schemas, with 9 of 29 services communicating only through events.">
+            <svg viewBox="0 0 900 230" role="img" aria-label="Two bars comparing the platform's synchronous and asynchronous surface area. The synchronous surface is 39 REST edges, split into 16 BFF read-aggregation calls and 23 request-gating calls. The asynchronous surface is 23 Kafka topics and 82 event schemas, with 9 of 29 services communicating only through events.">
               <text x="20" y="26" class="t-title" font-size="14">SYNCHRONOUS SURFACE — 39 direct REST edges (Exhibit I)</text>
               <rect x="260" y="38" width="164" height="30" fill="var(--chip-bg)" stroke="var(--line-strong)" stroke-width="1"/>
               <rect x="424" y="38" width="236" height="30" fill="var(--amber)"/>
@@ -1890,7 +1890,7 @@ any rejection                        → the copilot returns an abstention,
 
               <text x="20" y="140" class="t-title" font-size="14">ASYNCHRONOUS SURFACE (Exhibit D)</text>
               <rect x="260" y="152" width="400" height="30" fill="var(--teal)"/>
-              <text x="460" y="172" text-anchor="middle" font-size="10" fill="var(--paper)">23 topics · 73 event schemas · 20 domains</text>
+              <text x="460" y="172" text-anchor="middle" font-size="10" fill="var(--paper)">23 topics · 82 event schemas · 20 domains</text>
               <text x="20" y="200" class="t-soft" font-size="10">9 of 29 services (31%) have zero direct REST dependency on any other service — pure Kafka citizens</text>
             </svg>
           </div>
@@ -1899,7 +1899,7 @@ any rejection                        → the copilot returns an abstention,
             informative way: 41% of it is two services (Exhibits D, I) doing BFF-style
             read-aggregation for a UI or an agent, not domain coupling. Strip that out and the
             actual "service A can't proceed without service B" dependency count is 23 — small,
-            for a platform with 29 services and 73 event schemas doing the rest of the talking.
+            for a platform with 29 services and 82 event schemas doing the rest of the talking.
             Exhibit E shows the boundary in motion on one real request; Exhibit H shows what it
             looks like when the boundary gets violated — a synchronous wait smuggled into what
             should have been an event, and the platform's one measured production bottleneck.
