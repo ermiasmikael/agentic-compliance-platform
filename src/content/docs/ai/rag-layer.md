@@ -71,7 +71,8 @@ surface the agent tier adds, and it maps cleanly onto the
 - **Indirect prompt injection (OWASP LLM01).** A retrieved document is untrusted
   free text — it can contain "ignore your instructions." So retrieved content is
   *data-marked* and delimited, never interpreted as instructions, and the answer
-  must cite it. The first corpus is also curated and closed (below), which bounds
+  must cite it. Each retrieved chunk is also screened for injection patterns; a match
+  is quarantined (kept out of the prompt and uncitable) and logged in the trace. The first corpus is also curated and closed (below), which bounds
   this from day one.
 - **Corpus poisoning (LLM04).** Knowledge enters only from trusted, reviewed
   sources; every chunk's provenance is recorded so a bad source can be traced and

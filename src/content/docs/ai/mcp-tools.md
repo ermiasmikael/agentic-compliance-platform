@@ -64,7 +64,8 @@ MCP widens the surface in ways generic tool-calling doesn't, and each maps onto 
   tenant-scoped only.
 - **Injection via tool results.** A tool's *output* — retrieval results, lookups —
   is untrusted data, exactly like retrieved text, so it's data-marked and never
-  treated as instructions.
+  treated as instructions, and retrieval results are screened for injection patterns
+  before they reach the prompt.
 
 Consequential (write) tools sit behind the human-in-the-loop gate; every call —
 server, tool, arguments, result digest — is recorded in the agent trace; and server

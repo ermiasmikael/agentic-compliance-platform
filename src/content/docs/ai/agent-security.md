@@ -35,8 +35,11 @@ tenant-scoped only.
 ### 2. Prompt-injection defense & output handling — *LLM01 / LLM05*
 
 Untrusted content — retrieved documents, adverse-media text, case notes — is
-delimited and labelled as **data, never instructions**. Inputs pass an injection
-filter before entering a prompt; outputs are validated before they're rendered,
+delimited and labelled as **data, never instructions**. Retrieved text passes an injection
+screen before entering a prompt: a chunk that matches an injection pattern is
+quarantined (kept out of the prompt, so it can't be cited) and logged in the trace.
+The screen is pattern-based, so it's a tripwire, not a guarantee; data-marking stays the
+structural defense, and a model-based classifier can sit behind the same seam. Outputs are validated before they're rendered,
 persisted, or used as tool arguments. Model output is **never** executed as code
 or passed unchecked as a tool argument. (The drafter's "reject ungrounded
 numbers" guard is the first instance of this output-validation stage.)

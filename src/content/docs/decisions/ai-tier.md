@@ -69,7 +69,7 @@ and never being locked to one vendor or framework. ([overview](/ai/agentic-found
   retrofitting injection defense, output validation, and HITL onto already-shipped capability is how
   vulnerabilities ship; security becomes a patch, not a property.
 - **A composable security baseline first, every agent depends on it.** Pro: each new agent *inherits*
-  deny-by-default authz, data-marking, injection scanning, output validation, HITL, and tracing. Con:
+  deny-by-default authz, data-marking, injection screening wherever untrusted text enters a prompt, output validation, HITL, and tracing. Con:
   upfront work before the first flashy feature; a small per-call latency cost from the filters.
 
 **Decision.** Build `agent-security` first (mapped to the OWASP LLM Top 10) and make it a dependency
