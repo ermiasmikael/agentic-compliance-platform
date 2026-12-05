@@ -791,7 +791,7 @@ footer.colophon{border-top:1px solid var(--line); padding:44px 0 70px;}
             <b>Exhibit D.</b> Planes are a deployment grouping (ADR-0031), not a trust boundary —
             every service still owns its own Postgres schema, and no service reads another's database.
             This diagram shows the asynchronous half: events published to the backbone. The
-            synchronous half — the 39 REST calls made when a caller needs an immediate answer — is
+            synchronous half — the 41 REST calls made when a caller needs an immediate answer — is
             Exhibit I, and the AI tier reaches the platform through a bearer-propagated HTTP call to
             <span class="inline-mono">admin-console</span>. The hard rule is that no consumer ever
             calls another service's REST API from inside a Kafka handler; it publishes another event
@@ -1398,56 +1398,58 @@ any rejection                        → the copilot returns an abstention,
         <span class="exhibit-tag">I</span>
         <div>
           <h2>Service Dependency Graph</h2>
-          <p class="claim">Exhibit D drew the Kafka backbone. This is the other half — the 39 direct, synchronous REST calls between services that never touch a topic.</p>
+          <p class="claim">Exhibit D drew the Kafka backbone. This is the other half — the 41 direct, synchronous REST calls between services that never touch a topic.</p>
         </div>
       </div>
 
       <div class="diagram-wrap">
         <figure>
           <div class="diagram-scroll">
-            <svg viewBox="0 0 830 830" role="img" aria-label="Dependency matrix of 20 services with direct synchronous REST calls between them, 39 edges total. Rows are callers, columns are callees, ordered by total connections. identity-management and screening-engine are the most depended-upon services with six callers each. admin-console and support-agent are the busiest callers with eight outgoing calls each. Nine of the platform's 29 services have no direct synchronous dependency on any other service and communicate only through Kafka.">
-<line x1="200" y1="230" x2="200" y2="790" class="rule"/>
-<line x1="200" y1="230" x2="760" y2="230" class="rule"/>
-<line x1="228" y1="230" x2="228" y2="790" class="rule"/>
-<line x1="200" y1="258" x2="760" y2="258" class="rule"/>
-<line x1="256" y1="230" x2="256" y2="790" class="rule"/>
-<line x1="200" y1="286" x2="760" y2="286" class="rule"/>
-<line x1="284" y1="230" x2="284" y2="790" class="rule"/>
-<line x1="200" y1="314" x2="760" y2="314" class="rule"/>
-<line x1="312" y1="230" x2="312" y2="790" class="rule"/>
-<line x1="200" y1="342" x2="760" y2="342" class="rule"/>
-<line x1="340" y1="230" x2="340" y2="790" class="rule"/>
-<line x1="200" y1="370" x2="760" y2="370" class="rule"/>
-<line x1="368" y1="230" x2="368" y2="790" class="rule"/>
-<line x1="200" y1="398" x2="760" y2="398" class="rule"/>
-<line x1="396" y1="230" x2="396" y2="790" class="rule"/>
-<line x1="200" y1="426" x2="760" y2="426" class="rule"/>
-<line x1="424" y1="230" x2="424" y2="790" class="rule"/>
-<line x1="200" y1="454" x2="760" y2="454" class="rule"/>
-<line x1="452" y1="230" x2="452" y2="790" class="rule"/>
-<line x1="200" y1="482" x2="760" y2="482" class="rule"/>
-<line x1="480" y1="230" x2="480" y2="790" class="rule"/>
-<line x1="200" y1="510" x2="760" y2="510" class="rule"/>
-<line x1="508" y1="230" x2="508" y2="790" class="rule"/>
-<line x1="200" y1="538" x2="760" y2="538" class="rule"/>
-<line x1="536" y1="230" x2="536" y2="790" class="rule"/>
-<line x1="200" y1="566" x2="760" y2="566" class="rule"/>
-<line x1="564" y1="230" x2="564" y2="790" class="rule"/>
-<line x1="200" y1="594" x2="760" y2="594" class="rule"/>
-<line x1="592" y1="230" x2="592" y2="790" class="rule"/>
-<line x1="200" y1="622" x2="760" y2="622" class="rule"/>
-<line x1="620" y1="230" x2="620" y2="790" class="rule"/>
-<line x1="200" y1="650" x2="760" y2="650" class="rule"/>
-<line x1="648" y1="230" x2="648" y2="790" class="rule"/>
-<line x1="200" y1="678" x2="760" y2="678" class="rule"/>
-<line x1="676" y1="230" x2="676" y2="790" class="rule"/>
-<line x1="200" y1="706" x2="760" y2="706" class="rule"/>
-<line x1="704" y1="230" x2="704" y2="790" class="rule"/>
-<line x1="200" y1="734" x2="760" y2="734" class="rule"/>
-<line x1="732" y1="230" x2="732" y2="790" class="rule"/>
-<line x1="200" y1="762" x2="760" y2="762" class="rule"/>
-<line x1="760" y1="230" x2="760" y2="790" class="rule"/>
-<line x1="200" y1="790" x2="760" y2="790" class="rule"/>
+            <svg viewBox="0 0 830 858" role="img" aria-label="Dependency matrix of 21 services with direct synchronous REST calls between them, 41 edges total. Rows are callers, columns are callees, ordered by total connections. screening-engine is the most connected service, and it and identity-management are the most depended-upon with six callers each. admin-console and support-agent are the busiest callers with eight outgoing calls each. Eight of the platform's 29 services have no direct synchronous dependency on any other service and communicate only through Kafka.">
+<line x1="200" y1="230" x2="200" y2="818" class="rule"/>
+<line x1="200" y1="230" x2="788" y2="230" class="rule"/>
+<line x1="228" y1="230" x2="228" y2="818" class="rule"/>
+<line x1="200" y1="258" x2="788" y2="258" class="rule"/>
+<line x1="256" y1="230" x2="256" y2="818" class="rule"/>
+<line x1="200" y1="286" x2="788" y2="286" class="rule"/>
+<line x1="284" y1="230" x2="284" y2="818" class="rule"/>
+<line x1="200" y1="314" x2="788" y2="314" class="rule"/>
+<line x1="312" y1="230" x2="312" y2="818" class="rule"/>
+<line x1="200" y1="342" x2="788" y2="342" class="rule"/>
+<line x1="340" y1="230" x2="340" y2="818" class="rule"/>
+<line x1="200" y1="370" x2="788" y2="370" class="rule"/>
+<line x1="368" y1="230" x2="368" y2="818" class="rule"/>
+<line x1="200" y1="398" x2="788" y2="398" class="rule"/>
+<line x1="396" y1="230" x2="396" y2="818" class="rule"/>
+<line x1="200" y1="426" x2="788" y2="426" class="rule"/>
+<line x1="424" y1="230" x2="424" y2="818" class="rule"/>
+<line x1="200" y1="454" x2="788" y2="454" class="rule"/>
+<line x1="452" y1="230" x2="452" y2="818" class="rule"/>
+<line x1="200" y1="482" x2="788" y2="482" class="rule"/>
+<line x1="480" y1="230" x2="480" y2="818" class="rule"/>
+<line x1="200" y1="510" x2="788" y2="510" class="rule"/>
+<line x1="508" y1="230" x2="508" y2="818" class="rule"/>
+<line x1="200" y1="538" x2="788" y2="538" class="rule"/>
+<line x1="536" y1="230" x2="536" y2="818" class="rule"/>
+<line x1="200" y1="566" x2="788" y2="566" class="rule"/>
+<line x1="564" y1="230" x2="564" y2="818" class="rule"/>
+<line x1="200" y1="594" x2="788" y2="594" class="rule"/>
+<line x1="592" y1="230" x2="592" y2="818" class="rule"/>
+<line x1="200" y1="622" x2="788" y2="622" class="rule"/>
+<line x1="620" y1="230" x2="620" y2="818" class="rule"/>
+<line x1="200" y1="650" x2="788" y2="650" class="rule"/>
+<line x1="648" y1="230" x2="648" y2="818" class="rule"/>
+<line x1="200" y1="678" x2="788" y2="678" class="rule"/>
+<line x1="676" y1="230" x2="676" y2="818" class="rule"/>
+<line x1="200" y1="706" x2="788" y2="706" class="rule"/>
+<line x1="704" y1="230" x2="704" y2="818" class="rule"/>
+<line x1="200" y1="734" x2="788" y2="734" class="rule"/>
+<line x1="732" y1="230" x2="732" y2="818" class="rule"/>
+<line x1="200" y1="762" x2="788" y2="762" class="rule"/>
+<line x1="760" y1="230" x2="760" y2="818" class="rule"/>
+<line x1="200" y1="790" x2="788" y2="790" class="rule"/>
+<line x1="788" y1="230" x2="788" y2="818" class="rule"/>
+<line x1="200" y1="818" x2="788" y2="818" class="rule"/>
 <text x="214" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 214 222)">screening-engine</text>
 <text x="242" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 242 222)">admin-console</text>
 <text x="270" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 270 222)">support-agent</text>
@@ -1463,11 +1465,12 @@ any rejection                        → the copilot returns an abstention,
 <text x="550" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 550 222)">analytics</text>
 <text x="578" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 578 222)">training-executor</text>
 <text x="606" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 606 222)">training-orchestrator</text>
-<text x="634" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 634 222)">billing</text>
-<text x="662" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 662 222)">config-service</text>
-<text x="690" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 690 222)">model-registry</text>
-<text x="718" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 718 222)">inference</text>
+<text x="634" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 634 222)">inference</text>
+<text x="662" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 662 222)">billing</text>
+<text x="690" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 690 222)">config-service</text>
+<text x="718" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 718 222)">model-registry</text>
 <text x="746" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 746 222)">watchlist-management</text>
+<text x="774" y="222" text-anchor="start" class="t-label" font-size="9.5" transform="rotate(-55 774 222)">matching-engine</text>
 <text x="190" y="247" text-anchor="end" class="t-label" font-size="9.5">screening-engine</text>
 <text x="190" y="275" text-anchor="end" class="t-label" font-size="9.5">admin-console</text>
 <text x="190" y="303" text-anchor="end" class="t-label" font-size="9.5">support-agent</text>
@@ -1483,50 +1486,12 @@ any rejection                        → the copilot returns an abstention,
 <text x="190" y="583" text-anchor="end" class="t-label" font-size="9.5">analytics</text>
 <text x="190" y="611" text-anchor="end" class="t-label" font-size="9.5">training-executor</text>
 <text x="190" y="639" text-anchor="end" class="t-label" font-size="9.5">training-orchestrator</text>
-<text x="190" y="667" text-anchor="end" class="t-label" font-size="9.5">billing</text>
-<text x="190" y="695" text-anchor="end" class="t-label" font-size="9.5">config-service</text>
-<text x="190" y="723" text-anchor="end" class="t-label" font-size="9.5">model-registry</text>
-<text x="190" y="751" text-anchor="end" class="t-label" font-size="9.5">inference</text>
+<text x="190" y="667" text-anchor="end" class="t-label" font-size="9.5">inference</text>
+<text x="190" y="695" text-anchor="end" class="t-label" font-size="9.5">billing</text>
+<text x="190" y="723" text-anchor="end" class="t-label" font-size="9.5">config-service</text>
+<text x="190" y="751" text-anchor="end" class="t-label" font-size="9.5">model-registry</text>
 <text x="190" y="779" text-anchor="end" class="t-label" font-size="9.5">watchlist-management</text>
-<circle cx="326" cy="496" r="6.2" fill="var(--amber)"/>
-<circle cx="354" cy="496" r="6.2" fill="var(--amber)"/>
-<circle cx="214" cy="496" r="6.2" fill="var(--amber)"/>
-<circle cx="382" cy="552" r="6.2" fill="var(--amber)"/>
-<circle cx="214" cy="552" r="6.2" fill="var(--amber)"/>
-<circle cx="298" cy="356" r="6.2" fill="var(--amber)"/>
-<circle cx="578" cy="748" r="6.2" fill="var(--amber)"/>
-<circle cx="298" cy="384" r="6.2" fill="var(--amber)"/>
-<circle cx="214" cy="384" r="6.2" fill="var(--amber)"/>
-<circle cx="662" cy="244" r="6.2" fill="var(--amber)"/>
-<circle cx="298" cy="244" r="6.2" fill="var(--amber)"/>
-<circle cx="382" cy="244" r="6.2" fill="var(--amber)"/>
-<circle cx="438" cy="244" r="6.2" fill="var(--amber)"/>
-<circle cx="354" cy="244" r="6.2" fill="var(--amber)"/>
-<circle cx="690" cy="636" r="6.2" fill="var(--amber)"/>
-<circle cx="578" cy="636" r="6.2" fill="var(--amber)"/>
-<circle cx="550" cy="272" r="6.2" fill="var(--amber)"/>
-<circle cx="494" cy="272" r="6.2" fill="var(--amber)"/>
-<circle cx="326" cy="272" r="6.2" fill="var(--amber)"/>
-<circle cx="298" cy="272" r="6.2" fill="var(--amber)"/>
-<circle cx="382" cy="272" r="6.2" fill="var(--amber)"/>
-<circle cx="410" cy="272" r="6.2" fill="var(--amber)"/>
-<circle cx="214" cy="272" r="6.2" fill="var(--amber)"/>
-<circle cx="438" cy="272" r="6.2" fill="var(--amber)"/>
-<circle cx="494" cy="440" r="6.2" fill="var(--amber)"/>
-<circle cx="522" cy="440" r="6.2" fill="var(--amber)"/>
-<circle cx="326" cy="440" r="6.2" fill="var(--amber)"/>
-<circle cx="214" cy="440" r="6.2" fill="var(--amber)"/>
-<circle cx="298" cy="412" r="6.2" fill="var(--amber)"/>
-<circle cx="494" cy="300" r="6.2" fill="var(--amber)"/>
-<circle cx="550" cy="300" r="6.2" fill="var(--amber)"/>
-<circle cx="326" cy="300" r="6.2" fill="var(--amber)"/>
-<circle cx="634" cy="300" r="6.2" fill="var(--amber)"/>
-<circle cx="382" cy="300" r="6.2" fill="var(--amber)"/>
-<circle cx="214" cy="300" r="6.2" fill="var(--amber)"/>
-<circle cx="354" cy="300" r="6.2" fill="var(--amber)"/>
-<circle cx="466" cy="300" r="6.2" fill="var(--amber)"/>
-<circle cx="298" cy="468" r="6.2" fill="var(--amber)"/>
-<circle cx="438" cy="776" r="6.2" fill="var(--amber)"/>
+<text x="190" y="807" text-anchor="end" class="t-label" font-size="9.5">matching-engine</text>
 <rect x="200" y="230" width="28" height="28" fill="var(--chip-bg)" opacity="0.45"/>
 <rect x="228" y="258" width="28" height="28" fill="var(--chip-bg)" opacity="0.45"/>
 <rect x="256" y="286" width="28" height="28" fill="var(--chip-bg)" opacity="0.45"/>
@@ -1547,55 +1512,98 @@ any rejection                        → the copilot returns an abstention,
 <rect x="676" y="706" width="28" height="28" fill="var(--chip-bg)" opacity="0.45"/>
 <rect x="704" y="734" width="28" height="28" fill="var(--chip-bg)" opacity="0.45"/>
 <rect x="732" y="762" width="28" height="28" fill="var(--chip-bg)" opacity="0.45"/>
-<text x="774" y="247" class="t-soft n" font-size="9.5">5</text>
-<text x="774" y="275" class="t-soft n" font-size="9.5">8</text>
-<text x="774" y="303" class="t-soft n" font-size="9.5">8</text>
-<text x="774" y="331" class="t-soft n" font-size="9.5">0</text>
-<text x="774" y="359" class="t-soft n" font-size="9.5">1</text>
-<text x="774" y="387" class="t-soft n" font-size="9.5">2</text>
-<text x="774" y="415" class="t-soft n" font-size="9.5">1</text>
-<text x="774" y="443" class="t-soft n" font-size="9.5">4</text>
-<text x="774" y="471" class="t-soft n" font-size="9.5">1</text>
-<text x="774" y="499" class="t-soft n" font-size="9.5">3</text>
-<text x="774" y="527" class="t-soft n" font-size="9.5">0</text>
-<text x="774" y="555" class="t-soft n" font-size="9.5">2</text>
-<text x="774" y="583" class="t-soft n" font-size="9.5">0</text>
-<text x="774" y="611" class="t-soft n" font-size="9.5">0</text>
-<text x="774" y="639" class="t-soft n" font-size="9.5">2</text>
-<text x="774" y="667" class="t-soft n" font-size="9.5">0</text>
-<text x="774" y="695" class="t-soft n" font-size="9.5">0</text>
-<text x="774" y="723" class="t-soft n" font-size="9.5">0</text>
-<text x="774" y="751" class="t-soft n" font-size="9.5">1</text>
-<text x="774" y="779" class="t-soft n" font-size="9.5">1</text>
-<text x="772" y="216" class="t-soft" font-size="9" font-style="italic">calls</text>
-<text x="214" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">6</text>
-<text x="242" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">0</text>
-<text x="270" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">0</text>
-<text x="298" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">6</text>
-<text x="326" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">4</text>
-<text x="354" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">3</text>
-<text x="382" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">4</text>
-<text x="410" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
-<text x="438" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">3</text>
-<text x="466" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
-<text x="494" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">3</text>
-<text x="522" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
-<text x="550" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">2</text>
-<text x="578" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">2</text>
-<text x="606" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">0</text>
-<text x="634" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
-<text x="662" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
-<text x="690" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
-<text x="718" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">0</text>
-<text x="746" y="806" text-anchor="middle" class="t-soft n" font-size="9.5">0</text>
-<text x="190" y="806" text-anchor="end" class="t-soft" font-size="9" font-style="italic">called by</text>
+<rect x="760" y="790" width="28" height="28" fill="var(--chip-bg)" opacity="0.45"/>
+<circle cx="326" cy="496" r="6.2" fill="var(--amber)"/>
+<circle cx="354" cy="496" r="6.2" fill="var(--amber)"/>
+<circle cx="214" cy="496" r="6.2" fill="var(--amber)"/>
+<circle cx="382" cy="552" r="6.2" fill="var(--amber)"/>
+<circle cx="214" cy="552" r="6.2" fill="var(--amber)"/>
+<circle cx="298" cy="356" r="6.2" fill="var(--amber)"/>
+<circle cx="578" cy="664" r="6.2" fill="var(--amber)"/>
+<circle cx="298" cy="384" r="6.2" fill="var(--amber)"/>
+<circle cx="214" cy="384" r="6.2" fill="var(--amber)"/>
+<circle cx="690" cy="244" r="6.2" fill="var(--amber)"/>
+<circle cx="298" cy="244" r="6.2" fill="var(--amber)"/>
+<circle cx="382" cy="244" r="6.2" fill="var(--amber)"/>
+<circle cx="438" cy="244" r="6.2" fill="var(--amber)"/>
+<circle cx="354" cy="244" r="6.2" fill="var(--amber)"/>
+<circle cx="718" cy="636" r="6.2" fill="var(--amber)"/>
+<circle cx="578" cy="636" r="6.2" fill="var(--amber)"/>
+<circle cx="550" cy="272" r="6.2" fill="var(--amber)"/>
+<circle cx="494" cy="272" r="6.2" fill="var(--amber)"/>
+<circle cx="326" cy="272" r="6.2" fill="var(--amber)"/>
+<circle cx="298" cy="272" r="6.2" fill="var(--amber)"/>
+<circle cx="382" cy="272" r="6.2" fill="var(--amber)"/>
+<circle cx="410" cy="272" r="6.2" fill="var(--amber)"/>
+<circle cx="214" cy="272" r="6.2" fill="var(--amber)"/>
+<circle cx="438" cy="272" r="6.2" fill="var(--amber)"/>
+<circle cx="494" cy="440" r="6.2" fill="var(--amber)"/>
+<circle cx="522" cy="440" r="6.2" fill="var(--amber)"/>
+<circle cx="326" cy="440" r="6.2" fill="var(--amber)"/>
+<circle cx="214" cy="440" r="6.2" fill="var(--amber)"/>
+<circle cx="298" cy="412" r="6.2" fill="var(--amber)"/>
+<circle cx="494" cy="300" r="6.2" fill="var(--amber)"/>
+<circle cx="550" cy="300" r="6.2" fill="var(--amber)"/>
+<circle cx="326" cy="300" r="6.2" fill="var(--amber)"/>
+<circle cx="662" cy="300" r="6.2" fill="var(--amber)"/>
+<circle cx="382" cy="300" r="6.2" fill="var(--amber)"/>
+<circle cx="214" cy="300" r="6.2" fill="var(--amber)"/>
+<circle cx="354" cy="300" r="6.2" fill="var(--amber)"/>
+<circle cx="466" cy="300" r="6.2" fill="var(--amber)"/>
+<circle cx="298" cy="468" r="6.2" fill="var(--amber)"/>
+<circle cx="438" cy="776" r="6.2" fill="var(--amber)"/>
+<circle cx="634" cy="244" r="6.2" fill="var(--amber)"/>
+<circle cx="774" cy="244" r="6.2" fill="var(--amber)"/>
+<text x="802" y="247" class="t-soft n" font-size="9.5">7</text>
+<text x="802" y="275" class="t-soft n" font-size="9.5">8</text>
+<text x="802" y="303" class="t-soft n" font-size="9.5">8</text>
+<text x="802" y="331" class="t-soft n" font-size="9.5">0</text>
+<text x="802" y="359" class="t-soft n" font-size="9.5">1</text>
+<text x="802" y="387" class="t-soft n" font-size="9.5">2</text>
+<text x="802" y="415" class="t-soft n" font-size="9.5">1</text>
+<text x="802" y="443" class="t-soft n" font-size="9.5">4</text>
+<text x="802" y="471" class="t-soft n" font-size="9.5">1</text>
+<text x="802" y="499" class="t-soft n" font-size="9.5">3</text>
+<text x="802" y="527" class="t-soft n" font-size="9.5">0</text>
+<text x="802" y="555" class="t-soft n" font-size="9.5">2</text>
+<text x="802" y="583" class="t-soft n" font-size="9.5">0</text>
+<text x="802" y="611" class="t-soft n" font-size="9.5">0</text>
+<text x="802" y="639" class="t-soft n" font-size="9.5">2</text>
+<text x="802" y="667" class="t-soft n" font-size="9.5">1</text>
+<text x="802" y="695" class="t-soft n" font-size="9.5">0</text>
+<text x="802" y="723" class="t-soft n" font-size="9.5">0</text>
+<text x="802" y="751" class="t-soft n" font-size="9.5">0</text>
+<text x="802" y="779" class="t-soft n" font-size="9.5">1</text>
+<text x="802" y="807" class="t-soft n" font-size="9.5">0</text>
+<text x="800" y="216" class="t-soft" font-size="9" font-style="italic">calls</text>
+<text x="214" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">6</text>
+<text x="242" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">0</text>
+<text x="270" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">0</text>
+<text x="298" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">6</text>
+<text x="326" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">4</text>
+<text x="354" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">3</text>
+<text x="382" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">4</text>
+<text x="410" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
+<text x="438" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">3</text>
+<text x="466" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
+<text x="494" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">3</text>
+<text x="522" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
+<text x="550" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">2</text>
+<text x="578" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">2</text>
+<text x="606" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">0</text>
+<text x="634" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
+<text x="662" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
+<text x="690" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
+<text x="718" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
+<text x="746" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">0</text>
+<text x="774" y="834" text-anchor="middle" class="t-soft n" font-size="9.5">1</text>
+<text x="190" y="834" text-anchor="end" class="t-soft" font-size="9" font-style="italic">called by</text>
 <text x="20" y="30" class="t-title" font-size="16">caller (row) → callee (column)</text>
-<text x="20" y="48" class="t-soft" font-size="10.5">39 direct REST edges among 20 of 29 services — the other 9 talk only through Kafka (Exhibit D)</text>
+<text x="20" y="48" class="t-soft" font-size="10.5">41 direct REST edges among 21 of 29 services — the other 8 talk only through Kafka (Exhibit D)</text>
             </svg>
           </div>
           <figcaption>
-            <b>Exhibit I.</b> Every dot is a real <span class="inline-mono">infrastructure/integration/</span>
-            sub-package found in the source tree, one per outbound HTTP client. Two shapes stand
+            <b>Exhibit I.</b> Every dot is a real outbound HTTP client found in the source tree — most live in an <span class="inline-mono">infrastructure/integration/</span> sub-package; screening-engine's policy, shadow-ML and inference clients live in <span class="inline-mono">application/service/</span>. Feature-flagged clients count: screening-engine → inference is wired but switched off in the lab, as is its remote ML-rollout config read. Two shapes stand
             out: <span class="inline-mono">identity-management</span> and
             <span class="inline-mono">screening-engine</span> are the platform's most-depended-upon
             services (6 callers each — the reason Exhibit H's Caffeine cache in front of
@@ -1879,26 +1887,26 @@ any rejection                        → the copilot returns an abstention,
       <div class="diagram-wrap" style="margin-top:44px;">
         <figure>
           <div class="diagram-scroll">
-            <svg viewBox="0 0 900 230" role="img" aria-label="Two bars comparing the platform's synchronous and asynchronous surface area. The synchronous surface is 39 REST edges, split into 16 BFF read-aggregation calls and 23 request-gating calls. The asynchronous surface is 23 Kafka topics and 82 event schemas, with 9 of 29 services communicating only through events.">
-              <text x="20" y="26" class="t-title" font-size="14">SYNCHRONOUS SURFACE — 39 direct REST edges (Exhibit I)</text>
-              <rect x="260" y="38" width="164" height="30" fill="var(--chip-bg)" stroke="var(--line-strong)" stroke-width="1"/>
-              <rect x="424" y="38" width="236" height="30" fill="var(--amber)"/>
-              <text x="342" y="58" text-anchor="middle" class="t-soft" font-size="10">16 — BFF read-aggregation</text>
-              <text x="542" y="58" text-anchor="middle" font-size="10" fill="var(--paper)">23 — request-gating</text>
+            <svg viewBox="0 0 900 230" role="img" aria-label="Two bars comparing the platform's synchronous and asynchronous surface area. The synchronous surface is 41 REST edges, split into 16 BFF read-aggregation calls and 25 request-gating calls. The asynchronous surface is 23 Kafka topics and 82 event schemas, with 8 of 29 services communicating only through events.">
+              <text x="20" y="26" class="t-title" font-size="14">SYNCHRONOUS SURFACE — 41 direct REST edges (Exhibit I)</text>
+              <rect x="260" y="38" width="156" height="30" fill="var(--chip-bg)" stroke="var(--line-strong)" stroke-width="1"/>
+              <rect x="416" y="38" width="244" height="30" fill="var(--amber)"/>
+              <text x="338" y="58" text-anchor="middle" class="t-soft" font-size="10">16 — BFF read-aggregation</text>
+              <text x="538" y="58" text-anchor="middle" font-size="10" fill="var(--paper)">25 — request-gating</text>
               <text x="20" y="86" class="t-soft" font-size="10">(admin-console + support-agent assembling one response)</text>
-              <text x="500" y="86" class="t-soft" font-size="10">(identity, quota, policy, candidate lookups)</text>
+              <text x="500" y="86" class="t-soft" font-size="10">(identity, quota, policy, candidate lookups, ML scoring)</text>
 
               <text x="20" y="140" class="t-title" font-size="14">ASYNCHRONOUS SURFACE (Exhibit D)</text>
               <rect x="260" y="152" width="400" height="30" fill="var(--teal)"/>
               <text x="460" y="172" text-anchor="middle" font-size="10" fill="var(--paper)">23 topics · 82 event schemas · 20 domains</text>
-              <text x="20" y="200" class="t-soft" font-size="10">9 of 29 services (31%) have zero direct REST dependency on any other service — pure Kafka citizens</text>
+              <text x="20" y="200" class="t-soft" font-size="10">8 of 29 services (28%) have zero direct REST dependency on any other service — pure Kafka citizens</text>
             </svg>
           </div>
           <figcaption>
             <b>Exhibit L.2.</b> The sync surface is smaller than it looks and lopsided in an
-            informative way: 41% of it is two services (Exhibits D, I) doing BFF-style
+            informative way: 39% of it is two services (Exhibits D, I) doing BFF-style
             read-aggregation for a UI or an agent, not domain coupling. Strip that out and the
-            actual "service A can't proceed without service B" dependency count is 23 — small,
+            actual "service A can't proceed without service B" dependency count is 25 — small,
             for a platform with 29 services and 82 event schemas doing the rest of the talking.
             Exhibit E shows the boundary in motion on one real request; Exhibit H shows what it
             looks like when the boundary gets violated — a synchronous wait smuggled into what
@@ -1935,7 +1943,7 @@ any rejection                        → the copilot returns an abstention,
               <tr><td class="decision">billing</td><td>0 · 1</td><td>screening, case, batch, identity → billing</td><td>Usage counters built from the events that are billed.</td></tr>
               <tr><td class="decision">entity-resolution</td><td>0 · 0</td><td>watchlist, pep → ai</td><td>Links records across sources that are the same entity.</td></tr>
               <tr><td class="decision" colspan="4" style="background:var(--paper-raised);">Hybrid — a REST command, then the fact fans out as an event (17)</td></tr>
-              <tr><td class="decision">screening-engine</td><td>5 · 6</td><td>identity → screening, case-commands</td><td>Accepts the request and returns at once; the result arrives later as <span class="inline-mono">screening.result.finalized</span>. Gates synchronously on policy, quota and candidates.</td></tr>
+              <tr><td class="decision">screening-engine</td><td>7 · 6</td><td>identity → screening, case-commands</td><td>Accepts the request and returns at once; the result arrives later as <span class="inline-mono">screening.result.finalized</span>. Gates synchronously on policy, quota and candidates; calls matching-engine for shadow ML evaluation and, when enabled, inference for live ML scoring.</td></tr>
               <tr><td class="decision">case-management</td><td>1 · 4</td><td>screening, scoring, case-commands, identity → case</td><td>Opens cases from events; decisions arrive over REST and leave through the transactional outbox.</td></tr>
               <tr><td class="decision">batch-screening</td><td>2 · 1</td><td>screening, watchlist, identity → batch</td><td>Submits each row, completes the job as finalized events arrive; re-screens on list change.</td></tr>
               <tr><td class="decision">policy-engine</td><td>2 · 3</td><td>identity → policy</td><td>Synchronous <span class="inline-mono">evaluate</span> (callers wait, Redis-cached); publishes <span class="inline-mono">policy.evaluated</span>.</td></tr>
@@ -1946,9 +1954,9 @@ any rejection                        → the copilot returns an abstention,
               <tr><td class="decision">config</td><td>0 · 1</td><td>→ config</td><td>Feature flags and rule versions, published through the outbox.</td></tr>
               <tr><td class="decision">watchlist-management</td><td>1 · 0</td><td>→ watchlist-management</td><td>Customer-defined lists; changes published as events.</td></tr>
               <tr><td class="decision">model-registry</td><td>0 · 1</td><td>→ ai</td><td>Register / promote / deprecate; lifecycle events.</td></tr>
-              <tr><td class="decision">inference</td><td>1 · 0</td><td>ai → ai</td><td>Synchronous scoring for screening; consumes training and feedback events.</td></tr>
+              <tr><td class="decision">inference</td><td>1 · 1</td><td>ai → ai</td><td>Synchronous ML scoring for screening (feature-flagged, off in the lab); consumes training and feedback events.</td></tr>
               <tr><td class="decision">training-orchestrator</td><td>2 · 0</td><td>case → ai</td><td>Case decisions become training labels; dispatches jobs to the executor over REST.</td></tr>
-              <tr><td class="decision">matching-engine</td><td>0 · 0</td><td>→ matching</td><td>Shadow / canary / live evaluation; rollback and outcome-proof events.</td></tr>
+              <tr><td class="decision">matching-engine</td><td>0 · 1</td><td>→ matching</td><td>Called by screening-engine for shadow evaluation (live in the lab); canary and live modes; rollback and outcome-proof events.</td></tr>
               <tr><td class="decision">pep-adverse-media</td><td>0 · 0</td><td>watchlist → pep</td><td>PEP and adverse-media profiles, kept separate from sanctions lists.</td></tr>
               <tr><td class="decision">reporting</td><td>0 · 0</td><td>identity → reporting</td><td>A request starts generation; <span class="inline-mono">report.ready</span> / <span class="inline-mono">failed</span> comes back.</td></tr>
               <tr><td class="decision">integration-gateway</td><td>0 · 0</td><td>→ gateway</td><td>Turns external webhooks and CSV files into internal events.</td></tr>
